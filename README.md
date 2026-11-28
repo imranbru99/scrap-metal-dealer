@@ -1,64 +1,89 @@
-﻿# ForgeRail Scrap Metals — Scrap Dealer ERP + AI
+# Scrap Metal Dealer
 
-Production-ready Laravel 13 + Filament 3 website, ERP, and AI suite for a US scrap metal dealer SME (Pittsburgh / Allegheny County, PA).
-
-**SEO repo description suggestion:** `Laravel 13 + Filament 3 scrap metal dealer ERP with public site, inventory grades, scheduling, invoices, knowledge base, and AI chatbot for ferrous and non-ferrous buying.`
+Full-stack business platform for a scrap metal dealer company — public website, Filament admin ERP, knowledge base, and AI assistants in one Laravel app.
 
 ## Features
-- 🏠 Premium public marketing site (hero, services, about, contact, WhatsApp)
-- 🧲 Service detail pages for ferrous, non-ferrous, containers, demolition, appliances, secure destruction
-- 📰 Blog / journal with seeded posts
-- 📚 Knowledge base (issues, guides, admin manual, troubleshooting)
-- 🧾 Filament ERP: customers, jobs, inventory, invoices, payments, appointments
-- 👥 Roles: Admin, Manager, Staff
-- 📊 Reports dashboard with stats + charts
-- ⚙️ Settings page for company profile
-- 🤖 Public AI chatbot + admin AI Studio (content, automation, troubleshooting)
-- 🌱 Realistic demo seeders and SQLite-ready local demo
 
-## Tech Stack
-- Laravel 13
-- Filament 3
-- Livewire + Alpine.js + Tailwind (Filament)
-- MySQL or SQLite
-- Spatie Laravel Permission
-- OpenAI HTTP API with Gemini fallback keys
+### Public website
+- Marketing home with hero, services, about, and contact
+- Dedicated service pages for the scrap metal dealer offer set
+- Blog / journal with seeded posts
+- Knowledge base (common issues, guides, admin notes, troubleshooting)
+- Contact form that saves leads to the database
+- Floating WhatsApp button
+- Public AI chatbot (FAQ-trained; live API when keys are set)
 
-## Installation
+### Admin ERP (`/admin`)
+- Customers / clients
+- Jobs / projects / orders
+- Inventory & products
+- Invoices & payments
+- Appointments / scheduling
+- Roles: Admin, Manager, Staff (Spatie Permission)
+- Reports dashboard with stats and charts
+- Company settings
+- AI Studio: content drafts, automation ideas, troubleshooting help
+- Seeded demo data for a complete walkthrough
+
+### AI
+- Public chatbot widget
+- Admin content generator
+- Automation suggestions panel
+- Troubleshooting assistant
+- OpenAI or Gemini via HTTP — FAQ demo mode when keys are empty
+
+## Technology
+
+| Layer | Stack |
+|-------|--------|
+| Backend | Laravel 13, PHP 8.3+ |
+| Admin | Filament 3 |
+| UI | Livewire, Alpine.js, Tailwind CSS |
+| Auth / roles | Spatie Laravel Permission |
+| Database | MySQL or SQLite (local demo) |
+| AI | OpenAI / Gemini REST (`App\Services\AiService`) |
+| Tooling | Composer, Vite, Artisan |
+
+## Getting started
+
 ```bash
+git clone https://github.com/imranbru99/scrap-metal-dealer.git
+cd scrap-metal-dealer
 composer install
 cp .env.example .env
 php artisan key:generate
-touch database/database.sqlite
+# SQLite demo: create database/database.sqlite if needed
 php artisan migrate --seed
 php artisan serve
 ```
 
-Admin panel: `http://localhost:8000/admin`
-Public site: `http://localhost:8000`
+| Surface | URL |
+|---------|-----|
+| Public site | http://localhost:8000 |
+| Admin | http://localhost:8000/admin |
 
-### Default admin
-- Email: `admin@example.com`
-- Password: `password`
+**Demo login:** `admin@example.com` / `password`
 
-Optional AI keys in `.env`:
+Optional in `.env`:
+
 ```
 OPENAI_API_KEY=
+OPENAI_MODEL=gpt-4o-mini
 GEMINI_API_KEY=
+GEMINI_MODEL=gemini-1.5-flash
 ```
 
-## Screenshots / Visual Dashboard
+## Screenshots
+
 ![Scrap metal pile at industrial yard](https://images.unsplash.com/photo-1530587191325-3db32d826c18?auto=format&fit=crop&w=1200&q=80)
 
 ![Recycling and metal sorting](https://images.unsplash.com/photo-1611273426858-450d8e3c9fce?auto=format&fit=crop&w=1200&q=80)
 
 ![Industrial fabrication metals](https://images.unsplash.com/photo-1504328345609-038d0e4f4f9d?auto=format&fit=crop&w=1200&q=80)
 
-## Live Demo
-Placeholder — deploy to your host and update this section with the production URL.
+## Live demo
 
-## Brand
-**ForgeRail Scrap Metals** — graphite + industrial teal + molten amber palette, Space Grotesk + Outfit typography, Pittsburgh-based scrap buying and recycling.
+Deploy to Forge, Vapor, or any PHP 8.3+ host, then replace this section with your public URL.
 
 ---
 
@@ -77,3 +102,4 @@ Delivery Mode: Async-ready, Slack, Discord, Jira, GitHub, and production-first a
 | 📧 Direct Email | me@imrandev.bd | Send Email ↗ |
 | 🐦 X (Twitter) | @imrandev_bd | Follow ↗ |
 | 📺 YouTube Tech | @ImranDevBD | Subscribe ↗ |
+
